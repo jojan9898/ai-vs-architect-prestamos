@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/loans}
+    username: ${SPRING_DATASOURCE_USERNAME:loans}
+    password: ${SPRING_DATASOURCE_PASSWORD:loans}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC

@@ -1,0 +1,59 @@
+services:
+
+  # ── Vibecoder approach (con skills java-*) ──────────────────────────────────
+  db-vibecoder:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: loans
+    volumes:
+      - pgdata-vibecoder:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app-vibecoder:
+    build: ./vibecoder-approach
+    depends_on:
+      db-vibecoder:
+        condition: service_healthy
+    ports:
+      - "8096:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-vibecoder:5432/loans
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+
+  # ── Architect approach (conceptos DDD nombrados) ─────────────────────────────
+  db-architect:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: loanapp
+    volumes:
+      - pgdata-architect:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app-architect:
+    build: ./architect-approach
+    depends_on:
+      db-architect:
+        condition: service_healthy
+    ports:
+      - "8097:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db-architect:5432/loanapp
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+
+volumes:
+  pgdata-vibecoder:
+  pgdata-architect:

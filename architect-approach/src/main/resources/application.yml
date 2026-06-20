@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: loan-approval-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/loanapp}
+    username: ${SPRING_DATASOURCE_USERNAME:loanapp}
+    password: ${SPRING_DATASOURCE_PASSWORD:loanapp}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:8080}
